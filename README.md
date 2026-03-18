@@ -1,8 +1,8 @@
 # AI Mythmaker
 
-## Version 1.2 Backup
+## Version 1.2
+AI-driven content generation platform for tabletop RPGs and narrative storytelling.
 
-**Backup Date:** 2025-01-25
 **Key Features:**
 - Dropdown menus for Lore Type and Tone
 - Dynamic API endpoint for dropdown options
