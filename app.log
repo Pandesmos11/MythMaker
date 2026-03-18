@@ -1,0 +1,166 @@
+2025-01-25 22:17:22.582 | INFO     | backend.main:root:135 - Root endpoint accessed
+2025-01-25 22:17:37.358 | INFO     | backend.main:generate_world:174 - Generating world: blorph
+2025-01-25 22:17:41.162 | INFO     | backend.main:generate_world:185 - World generated successfully
+2025-01-25 22:18:01.486 | INFO     | backend.main:generate_character:194 - Generating character: Handyman Smurf
+2025-01-25 22:18:06.148 | INFO     | backend.main:generate_character:205 - Character generated successfully
+2025-01-25 23:21:34.705 | INFO     | backend.main:root:136 - Root endpoint accessed
+2025-01-25 23:22:16.367 | INFO     | backend.main:generate_character:210 - Generating character: Protector Gargoyle
+2025-01-25 23:22:20.999 | INFO     | backend.main:generate_character:221 - Character generated successfully
+2025-01-25 23:23:09.748 | INFO     | backend.main:generate_world:190 - Generating world: Kingdom of Magic
+2025-01-25 23:23:13.736 | INFO     | backend.main:generate_world:201 - World generated successfully
+2025-01-26 01:36:44.997 | INFO     | __main__:root:136 - Root endpoint accessed
+2025-01-26 01:36:54.171 | INFO     | __main__:generate_world:190 - Generating world: flerm
+2025-01-26 01:36:58.308 | INFO     | __main__:generate_world:201 - World generated successfully
+2025-01-26 01:37:22.652 | INFO     | __main__:generate_character:210 - Generating character: City Rat Squeem
+2025-01-26 01:37:27.078 | INFO     | __main__:generate_character:221 - Character generated successfully
+2025-01-26 01:38:02.558 | INFO     | __main__:root:136 - Root endpoint accessed
+2025-01-26 01:44:48.086 | INFO     | __main__:generate_world:191 - Generating world: Eldoria
+2025-01-26 01:44:52.627 | INFO     | __main__:generate_world:202 - World generated successfully
+2025-01-26 01:46:10.391 | INFO     | __main__:root:137 - Root endpoint accessed
+2025-01-26 01:46:24.267 | INFO     | __main__:generate_world:191 - Generating world: Splinf
+2025-01-26 01:46:30.111 | INFO     | __main__:generate_world:202 - World generated successfully
+2025-01-26 01:47:11.461 | INFO     | __main__:generate_character:211 - Generating character: Warboss Ork
+2025-01-26 01:47:15.678 | INFO     | __main__:generate_character:222 - Character generated successfully
+2025-02-05 14:28:06.513 | INFO     | backend.main:root:137 - Root endpoint accessed
+2025-02-05 14:28:16.404 | INFO     | backend.main:generate_world:191 - Generating world: blergh
+2025-02-05 14:28:21.757 | INFO     | backend.main:generate_world:202 - World generated successfully
+2025-02-05 14:28:53.310 | INFO     | backend.main:generate_character:211 - Generating character: shoo bleary
+2025-02-05 14:28:59.291 | INFO     | backend.main:generate_character:222 - Character generated successfully
+2025-02-05 14:41:22.313 | INFO     | backend.main:root:155 - Root endpoint accessed
+2025-02-05 14:41:45.650 | INFO     | backend.main:generate_world:209 - Generating world: F'Ling'pOO
+2025-02-05 14:41:51.492 | INFO     | backend.main:generate_world:220 - World generated successfully
+2025-02-05 14:42:48.485 | ERROR    | backend.main:generate_map:350 - Map generation failed: module 'networkx' has no attribute 'cos'
+2025-02-05 14:43:44.580 | INFO     | backend.main:root:155 - Root endpoint accessed
+2025-02-05 14:46:20.146 | INFO     | backend.main:root:155 - Root endpoint accessed
+2025-02-05 14:50:39.128 | INFO     | backend.main:root:155 - Root endpoint accessed
+2025-02-05 14:51:03.341 | ERROR    | backend.main:generate_map:350 - Map generation failed: 'NoneType' object is not subscriptable
+2025-02-05 14:52:56.889 | INFO     | backend.main:generate_world:209 - Generating world: Schmoo
+2025-02-05 14:53:03.212 | INFO     | backend.main:generate_world:220 - World generated successfully
+2025-02-05 14:54:52.734 | INFO     | backend.main:root:155 - Root endpoint accessed
+2025-02-05 14:58:03.422 | INFO     | backend.main:root:156 - Root endpoint accessed
+2025-02-05 14:58:26.636 | INFO     | backend.main:generate_character:230 - Generating character: Killer Floomph
+2025-02-05 14:58:32.333 | INFO     | backend.main:generate_character:242 - Character generated successfully
+2025-02-05 14:59:32.319 | INFO     | backend.main:generate_world:210 - Generating world: Gkroomvhar
+2025-02-05 14:59:37.926 | INFO     | backend.main:generate_world:221 - World generated successfully
+2025-02-05 17:52:20.690 | INFO     | backend.main:root:165 - Root endpoint accessed
+2025-02-05 17:53:02.927 | INFO     | backend.main:generate_scene:321 - Generating combat scene in Sith Temple
+2025-02-05 17:53:10.965 | INFO     | backend.main:generate_scene:334 - Scene generated successfully
+2025-02-05 17:55:30.582 | INFO     | backend.main:generate_character:239 - Generating character: Grimwarden Grimlock
+2025-02-05 17:55:35.772 | INFO     | backend.main:generate_character:251 - Character generated successfully
+2025-02-05 17:56:24.825 | INFO     | backend.main:generate_world:219 - Generating world: Freimdimple
+2025-02-05 17:56:28.109 | INFO     | backend.main:generate_world:230 - World generated successfully
+2025-02-05 17:58:39.858 | INFO     | backend.main:generate_scene:320 - Generating combat scene in Sith Temple
+2025-02-05 17:58:44.407 | INFO     | backend.main:generate_scene:333 - Scene generated successfully
+2025-02-05 17:59:03.024 | INFO     | backend.main:generate_character:239 - Generating character: Grimwarden Grimlock
+2025-02-05 17:59:08.061 | INFO     | backend.main:generate_character:251 - Character generated successfully
+2025-02-05 17:59:23.332 | INFO     | backend.main:generate_world:219 - Generating world: Freimdimple
+2025-02-05 17:59:27.722 | INFO     | backend.main:generate_world:230 - World generated successfully
+2025-02-06 01:09:03.512 | INFO     | backend.main:root:165 - Root endpoint accessed
+2025-02-06 01:49:19.574 | INFO     | backend.main:generate_scene:320 - Generating combat scene in Corriban
+2025-02-06 01:49:25.106 | INFO     | backend.main:generate_scene:333 - Scene generated successfully
+2025-02-06 02:02:36.399 | INFO     | backend.main:generate_scene:325 - Generating combat scene in Corriban
+2025-02-06 02:02:41.781 | INFO     | backend.main:generate_scene:338 - Scene generated successfully
+2025-02-06 02:02:55.768 | INFO     | backend.main:generate_character:244 - Generating character: Grimwarden Grimlock
+2025-02-06 02:03:02.258 | INFO     | backend.main:generate_character:256 - Character generated successfully
+2025-02-06 02:03:10.234 | INFO     | backend.main:generate_world:224 - Generating world: Freimdimple
+2025-02-06 02:03:14.772 | INFO     | backend.main:generate_world:235 - World generated successfully
+2025-02-06 02:05:29.780 | INFO     | backend.main:root:170 - Root endpoint accessed
+2025-02-06 02:06:25.357 | INFO     | backend.main:generate_character:244 - Generating character: Warrior Priest Ice Giant
+2025-02-06 02:06:32.382 | INFO     | backend.main:generate_character:256 - Character generated successfully
+2025-02-06 02:07:30.490 | ERROR    | backend.main:search_content:416 - Failed to search content: 400: Must specify either content_type or tags
+2025-02-06 02:07:55.542 | ERROR    | backend.main:search_content:416 - Failed to search content: 400: Must specify either content_type or tags
+2025-02-06 02:08:15.489 | ERROR    | backend.main:search_content:416 - Failed to search content: 400: Must specify either content_type or tags
+2025-02-06 02:10:10.109 | INFO     | backend.main:root:170 - Root endpoint accessed
+2025-02-06 02:11:00.132 | INFO     | backend.main:generate_world:224 - Generating world: Correllia
+2025-02-06 02:11:05.590 | INFO     | backend.main:generate_world:235 - World generated successfully
+2025-02-06 02:11:34.325 | INFO     | backend.main:generate_character:244 - Generating character: villain Rodian
+2025-02-06 02:11:38.832 | INFO     | backend.main:generate_character:256 - Character generated successfully
+2025-02-06 02:14:06.969 | INFO     | backend.main:generate_scene:325 - Generating combat scene in Crumbling Tower
+2025-02-06 02:14:12.263 | INFO     | backend.main:generate_scene:338 - Scene generated successfully
+2025-02-06 02:17:34.261 | INFO     | backend.main:root:170 - Root endpoint accessed
+2025-02-06 02:19:49.258 | INFO     | backend.main:generate_world:224 - Generating world: Melekhor
+2025-02-06 02:19:53.060 | INFO     | backend.main:generate_world:235 - World generated successfully
+2025-02-06 02:20:43.412 | INFO     | backend.main:generate_character:244 - Generating character: Pirate C'tan
+2025-02-06 02:20:49.581 | INFO     | backend.main:generate_character:256 - Character generated successfully
+2025-02-06 02:24:53.921 | INFO     | backend.main:root:170 - Root endpoint accessed
+2025-02-06 02:25:22.685 | INFO     | backend.main:generate_world:224 - Generating world: Hralmflight
+2025-02-06 02:25:29.956 | INFO     | backend.main:generate_world:247 - World generated successfully with ID: b10d2d2d-7d36-42d5-b71e-970146aece32
+2025-02-06 02:26:42.136 | INFO     | backend.main:generate_character:256 - Generating character: Warrior Gargoyle
+2025-02-06 02:26:47.018 | INFO     | backend.main:generate_character:287 - Character generated successfully with ID: a1d44e1a-faeb-4f72-9b4d-56ecb6691c9b
+2025-02-06 02:30:32.968 | INFO     | backend.main:root:170 - Root endpoint accessed
+2025-02-06 02:30:51.326 | INFO     | backend.main:generate_world:224 - Generating world: Blifnakh
+2025-02-06 02:30:57.533 | INFO     | backend.main:generate_world:247 - World generated successfully with ID: b9f7144f-7f4f-4acd-9577-15b7ffb2a2e6
+2025-02-06 02:31:25.721 | INFO     | backend.main:generate_character:256 - Generating character: Warrior Gargoyle
+2025-02-06 02:31:33.170 | INFO     | backend.main:generate_character:287 - Character generated successfully with ID: 0d41a85b-714b-4c37-8b37-d91e5795374c
+2025-02-06 02:31:57.118 | INFO     | backend.main:get_related_content:403 - Getting related content for a1d44e1a-faeb-4f72-9b4d-56ecb6691c9b with type None
+2025-02-06 02:31:57.118 | INFO     | backend.main:get_related_content:405 - Found 1 related items
+2025-02-06 02:31:57.119 | INFO     | backend.main:get_related_content:418 - Returning related items: {'related_items': [{'id': 'b10d2d2d-7d36-42d5-b71e-970146aece32', 'type': 'world', 'name': 'Hralmflight', 'content': {'description': "**World of Hralmflight**\n\n**Geographical Overview:**\nHralmflight is a realm of diverse landscapes, ranging from lush forests to barren deserts, with towering mountains and winding rivers weaving through the land. Anomalies called Rifts periodically open, bringing in creatures and technology from other dimensions, adding to the unpredictable nature of the environment.\n\n**Major Political/Social Structures:**\n- The Council of Spires: A ruling body comprised of representatives from different factions, overseeing major decisions and mediating disputes.\n- The Techno-Druids: A secretive group blending magic and technology, controlling ancient sites of power and influencing the balance of power.\n- The Nomadic Tribes: Groups of wanderers who traverse the land, tapping into mystical energies and trading goods, often challenging settled societies.\n\n**Unique Cultural Characteristics:**\n- Ritual of Dreamweaving: Hralmflight inhabitants engage in a communal ritual where dreams are shared, allowing for shared experiences and a deeper connection among the people.\n- Glyph Tattoos: Markings imbued with magical properties, reflecting an individual's achievements, social status, or spiritual beliefs.\n- Skywhisperers: A group of mystics who communicate with the spirits of the sky, predicting weather patterns and offering guidance to those who seek their wisdom.\n\n**Potential Conflict Points or Tensions:**\n- Resource Scarcity: Rifts bring in resources but also deplete local reserves, leading to conflicts over control and distribution.\n- Techno-Druid Power Struggles: Internal disputes within the Techno-Druid order threaten to disrupt the fragile balance of magic and technology in Hralmflight.\n- Nomad Settler Clashes: Cultural clashes between the nomadic tribes and settled communities escalate as both vie for dominance over the land.\n\n**Hints at Deeper Lore and Mysteries:**\n- The Lost City of Aetherium: Rumors speak of a hidden city that holds the key to unlocking the true potential of the Rifts, coveted by many but found by few.\n- The Prophecy of the Shattered Star: A cryptic prophecy foretelling a cataclysmic event linked to the appearance of a mysterious comet in the sky, sparking fear and intrigue among the inhabitants of Hralmflight.\n- The Whispering Woods: An ancient forest where the trees are said to whisper secrets of the past, present, and future, drawing in adventurers and scholars seeking forbidden knowledge.\n\n**Conclusion:**\nHralmflight is a world of magic, technology, and mystery, where alliances are fragile, conflicts simmer beneath the surface, and the unknown beckons to those brave enough to explore its depths. From the Council of Spires to the Lost City of Aetherium, the realm is a tapestry of intrigue waiting to be unraveled by those who dare to delve into its secrets.", 'genre': 'Rifts'}, 'tags': []}]}
+2025-02-06 02:31:58.966 | INFO     | backend.main:get_related_content:403 - Getting related content for 0d41a85b-714b-4c37-8b37-d91e5795374c with type None
+2025-02-06 02:31:58.967 | INFO     | backend.main:get_related_content:405 - Found 0 related items
+2025-02-06 02:31:58.967 | INFO     | backend.main:get_related_content:418 - Returning related items: {'related_items': []}
+2025-02-06 02:32:01.556 | INFO     | backend.main:check_content_consistency:427 - Checking consistency for content 0d41a85b-714b-4c37-8b37-d91e5795374c
+2025-02-06 02:32:01.557 | INFO     | backend.main:check_content_consistency:429 - Found 2 consistency issues
+2025-02-06 02:32:02.480 | INFO     | backend.main:check_content_consistency:427 - Checking consistency for content a1d44e1a-faeb-4f72-9b4d-56ecb6691c9b
+2025-02-06 02:32:02.481 | INFO     | backend.main:check_content_consistency:429 - Found 0 consistency issues
+2025-02-06 02:32:08.823 | INFO     | backend.main:get_related_content:403 - Getting related content for 0d41a85b-714b-4c37-8b37-d91e5795374c with type None
+2025-02-06 02:32:08.824 | INFO     | backend.main:get_related_content:405 - Found 0 related items
+2025-02-06 02:32:08.824 | INFO     | backend.main:get_related_content:418 - Returning related items: {'related_items': []}
+2025-02-06 02:32:15.342 | INFO     | backend.main:get_related_content:403 - Getting related content for a1d44e1a-faeb-4f72-9b4d-56ecb6691c9b with type None
+2025-02-06 02:32:15.342 | INFO     | backend.main:get_related_content:405 - Found 1 related items
+2025-02-06 02:32:15.343 | INFO     | backend.main:get_related_content:418 - Returning related items: {'related_items': [{'id': 'b10d2d2d-7d36-42d5-b71e-970146aece32', 'type': 'world', 'name': 'Hralmflight', 'content': {'description': "**World of Hralmflight**\n\n**Geographical Overview:**\nHralmflight is a realm of diverse landscapes, ranging from lush forests to barren deserts, with towering mountains and winding rivers weaving through the land. Anomalies called Rifts periodically open, bringing in creatures and technology from other dimensions, adding to the unpredictable nature of the environment.\n\n**Major Political/Social Structures:**\n- The Council of Spires: A ruling body comprised of representatives from different factions, overseeing major decisions and mediating disputes.\n- The Techno-Druids: A secretive group blending magic and technology, controlling ancient sites of power and influencing the balance of power.\n- The Nomadic Tribes: Groups of wanderers who traverse the land, tapping into mystical energies and trading goods, often challenging settled societies.\n\n**Unique Cultural Characteristics:**\n- Ritual of Dreamweaving: Hralmflight inhabitants engage in a communal ritual where dreams are shared, allowing for shared experiences and a deeper connection among the people.\n- Glyph Tattoos: Markings imbued with magical properties, reflecting an individual's achievements, social status, or spiritual beliefs.\n- Skywhisperers: A group of mystics who communicate with the spirits of the sky, predicting weather patterns and offering guidance to those who seek their wisdom.\n\n**Potential Conflict Points or Tensions:**\n- Resource Scarcity: Rifts bring in resources but also deplete local reserves, leading to conflicts over control and distribution.\n- Techno-Druid Power Struggles: Internal disputes within the Techno-Druid order threaten to disrupt the fragile balance of magic and technology in Hralmflight.\n- Nomad Settler Clashes: Cultural clashes between the nomadic tribes and settled communities escalate as both vie for dominance over the land.\n\n**Hints at Deeper Lore and Mysteries:**\n- The Lost City of Aetherium: Rumors speak of a hidden city that holds the key to unlocking the true potential of the Rifts, coveted by many but found by few.\n- The Prophecy of the Shattered Star: A cryptic prophecy foretelling a cataclysmic event linked to the appearance of a mysterious comet in the sky, sparking fear and intrigue among the inhabitants of Hralmflight.\n- The Whispering Woods: An ancient forest where the trees are said to whisper secrets of the past, present, and future, drawing in adventurers and scholars seeking forbidden knowledge.\n\n**Conclusion:**\nHralmflight is a world of magic, technology, and mystery, where alliances are fragile, conflicts simmer beneath the surface, and the unknown beckons to those brave enough to explore its depths. From the Council of Spires to the Lost City of Aetherium, the realm is a tapestry of intrigue waiting to be unraveled by those who dare to delve into its secrets.", 'genre': 'Rifts'}, 'tags': []}]}
+2025-02-06 02:32:23.354 | INFO     | backend.main:get_related_content:403 - Getting related content for 0d41a85b-714b-4c37-8b37-d91e5795374c with type None
+2025-02-06 02:32:23.354 | INFO     | backend.main:get_related_content:405 - Found 0 related items
+2025-02-06 02:32:23.354 | INFO     | backend.main:get_related_content:418 - Returning related items: {'related_items': []}
+2025-02-06 02:32:50.926 | INFO     | backend.main:get_related_content:403 - Getting related content for b10d2d2d-7d36-42d5-b71e-970146aece32 with type None
+2025-02-06 02:32:50.927 | INFO     | backend.main:get_related_content:405 - Found 1 related items
+2025-02-06 02:32:50.927 | INFO     | backend.main:get_related_content:418 - Returning related items: {'related_items': [{'id': 'a1d44e1a-faeb-4f72-9b4d-56ecb6691c9b', 'type': 'character', 'name': 'Grignak', 'content': {'description': "Name: Grignak\nClass: Gargoyle Warrior (Unknown)\n\nBasic Background and Origin:\nGrignak is a mysterious figure among the gargoyles, with a past shrouded in secrecy. Born of unknown origins, he was discovered as a young gargoyle wandering the misty cliffs of an ancient mountain range. With no memory of his past, he was taken in by a tribe of gargoyles who trained him in the art of combat and survival. Despite his lack of knowledge about his heritage, Grignak's loyalty to his tribe is unwavering.\n\nPersonality Traits and Motivations:\nGrignak is a stoic and enigmatic warrior, known for his unwavering determination and fierce loyalty to his fellow gargoyles. Beneath his tough exterior lies a deeply compassionate soul, driven by a desire to protect those he cares about. Despite his mysterious past, Grignak is fiercely dedicated to his tribe and will stop at nothing to defend them from any threat.\n\nKey Skills and Abilities:\n- Master of Unarmed Combat: Grignak is a formidable warrior, skilled in hand-to-hand combat techniques that have been passed down through generations of gargoyles.\n- Enhanced Strength and Agility: As a gargoyle, Grignak possesses incredible strength and agility, allowing him to move swiftly and strike with precision in battle.\n- Stone Skin Defense: Grignak's skin is as tough as stone, providing him with a natural armor that makes him nearly invulnerable to physical attacks.\n\nPotential Character Development Arc:\nAs Grignak delves deeper into his past, he begins to uncover fragments of memories that hint at a hidden truth about his origins. This journey of self-discovery leads him on a quest to uncover the secrets of his past and unlock the true potential of his powers. Along the way, Grignak must confront his inner demons and face challenges that test his loyalty and resolve. Ultimately, his journey of self-discovery transforms him from a lone warrior into a leader who unites his tribe and fulfills his destiny.\n\nInteresting Quirks or Secrets:\n- Despite his fearsome appearance, Grignak has a soft spot for animals and often cares for injured creatures he finds in the wilderness.\n- Grignak possesses a mysterious amulet that he keeps hidden beneath his armor, its purpose and origin unknown even to him.\n- In moments of solitude, Grignak can be seen gazing wistfully at the stars, as if seeking answers from the heavens.", 'race': 'Gargoyle', 'role': 'Warrior', 'class': 'Unknown'}, 'tags': []}]}
+2025-02-06 02:33:00.952 | INFO     | backend.main:check_content_consistency:427 - Checking consistency for content b10d2d2d-7d36-42d5-b71e-970146aece32
+2025-02-06 02:33:00.952 | INFO     | backend.main:check_content_consistency:429 - Found 0 consistency issues
+2025-02-06 02:33:37.477 | INFO     | backend.main:generate_scene:359 - Generating combat scene in Abandoned Farm
+2025-02-06 02:33:42.298 | INFO     | backend.main:generate_scene:372 - Scene generated successfully
+2025-02-06 15:39:19.169 | ERROR    | backend.routers.generation:generate_map:190 - Map generation failed: FantasyMapGenerator.add_mountain_range() got an unexpected keyword argument 'start'
+2025-02-06 15:42:51.065 | INFO     | backend.routers.generation:generate_scene:207 - Generating SceneType.EXPLORATION scene with difficulty DifficultyLevel.MEDIUM
+2025-02-06 15:43:31.015 | INFO     | backend.routers.generation:generate_character:52 - Generating character: Trader Duergar
+2025-02-06 15:43:52.286 | INFO     | backend.routers.content:list_all_content:60 - Listing all content
+2025-02-06 15:43:52.286 | INFO     | backend.routers.content:list_all_content:75 - Found 8 items
+2025-02-06 15:43:59.088 | INFO     | backend.routers.content:delete_content:84 - Deleting content 6550c030-f0f9-4751-af60-29a39dba8115
+2025-02-06 15:43:59.093 | INFO     | backend.routers.content:list_all_content:60 - Listing all content
+2025-02-06 15:43:59.093 | INFO     | backend.routers.content:list_all_content:75 - Found 7 items
+2025-02-06 15:44:01.413 | INFO     | backend.routers.content:delete_content:84 - Deleting content b1246c0f-ecc3-42f8-8e33-c98f3ca48ef2
+2025-02-06 15:44:01.419 | INFO     | backend.routers.content:list_all_content:60 - Listing all content
+2025-02-06 15:44:01.420 | INFO     | backend.routers.content:list_all_content:75 - Found 6 items
+2025-02-06 15:44:06.798 | INFO     | backend.routers.content:delete_content:84 - Deleting content 69d2bd0e-64e7-4334-aff9-20473bf7290c
+2025-02-06 15:44:06.802 | INFO     | backend.routers.content:list_all_content:60 - Listing all content
+2025-02-06 15:44:06.803 | INFO     | backend.routers.content:list_all_content:75 - Found 5 items
+2025-02-06 15:44:13.584 | INFO     | backend.routers.content:list_all_content:60 - Listing all content
+2025-02-06 15:44:13.584 | INFO     | backend.routers.content:list_all_content:75 - Found 5 items
+2025-02-06 15:44:19.280 | INFO     | backend.routers.content:list_all_content:60 - Listing all content
+2025-02-06 15:44:19.281 | INFO     | backend.routers.content:list_all_content:75 - Found 5 items
+2025-02-06 15:44:26.298 | INFO     | backend.routers.content:delete_content:84 - Deleting content c197a4fd-bf15-446c-b4ca-86932e1aa612
+2025-02-06 15:44:26.302 | INFO     | backend.routers.content:list_all_content:60 - Listing all content
+2025-02-06 15:44:26.302 | INFO     | backend.routers.content:list_all_content:75 - Found 4 items
+2025-02-06 15:44:27.395 | INFO     | backend.routers.content:check_content_consistency:49 - Checking consistency for content 22510649-9d1c-4a07-a2dc-93f26719b218
+2025-02-06 15:44:27.396 | INFO     | backend.routers.content:check_content_consistency:51 - Found 2 consistency issues
+2025-02-06 15:55:50.165 | ERROR    | backend.routers.generation:generate_map:205 - Map generation failed: name 'width' is not defined
+2025-02-06 16:23:32.039 | INFO     | backend.routers.generation:generate_scene:230 - Generating SceneType.PUZZLE scene with difficulty DifficultyLevel.HARD
+2025-02-06 16:24:11.574 | INFO     | backend.routers.generation:generate_character:52 - Generating character: Adversary Mind Flayer
+2025-02-06 16:24:36.502 | INFO     | backend.routers.generation:generate_world:23 - Generating world: Splynn'Kryth
+2025-02-06 16:24:42.004 | INFO     | backend.routers.generation:generate_world:43 - World generated successfully with ID: 16032137-a68d-476d-b85d-b2e4951b8238
+2025-02-06 19:00:41.265 | INFO     | backend.routers.generation:generate_character:52 - Generating character: Adversary Mind Flayer
+2025-02-06 19:01:07.555 | INFO     | backend.routers.content:list_all_content:60 - Listing all content
+2025-02-06 19:01:07.555 | INFO     | backend.routers.content:list_all_content:75 - Found 4 items
+2025-02-06 19:02:13.232 | INFO     | backend.routers.generation:generate_world:23 - Generating world: glabababala
+2025-02-06 19:02:17.462 | INFO     | backend.routers.generation:generate_world:43 - World generated successfully with ID: 660ac9c7-27b1-4405-a401-5fe1f201a5e3
+2025-02-06 19:04:22.822 | INFO     | backend.routers.generation:generate_scene:230 - Generating SceneType.EXPLORATION scene with difficulty DifficultyLevel.MEDIUM
+2025-02-06 19:07:35.699 | INFO     | backend.routers.content:list_all_content:60 - Listing all content
+2025-02-06 19:07:35.700 | INFO     | backend.routers.content:list_all_content:75 - Found 4 items
+2025-02-06 19:07:42.812 | INFO     | backend.routers.content:delete_content:84 - Deleting content b2c6cdfe-94a2-4240-852e-d551d8496fdd
+2025-02-06 19:07:42.817 | INFO     | backend.routers.content:list_all_content:60 - Listing all content
+2025-02-06 19:07:42.818 | INFO     | backend.routers.content:list_all_content:75 - Found 3 items
+2025-02-06 19:07:47.384 | INFO     | backend.routers.content:delete_content:84 - Deleting content b6b42beb-4512-46a1-a842-0d71b9987c03
+2025-02-06 19:07:47.390 | INFO     | backend.routers.content:list_all_content:60 - Listing all content
+2025-02-06 19:07:47.390 | INFO     | backend.routers.content:list_all_content:75 - Found 2 items
+2025-02-06 19:07:52.653 | INFO     | backend.routers.content:list_all_content:60 - Listing all content
+2025-02-06 19:07:52.653 | INFO     | backend.routers.content:list_all_content:75 - Found 2 items
+2025-02-06 19:08:06.345 | INFO     | backend.routers.content:list_all_content:60 - Listing all content
+2025-02-06 19:08:06.346 | INFO     | backend.routers.content:list_all_content:75 - Found 2 items

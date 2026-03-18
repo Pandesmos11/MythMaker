@@ -1,0 +1,14 @@
+{
+  "b10d2d2d-7d36-42d5-b71e-970146aece32": {
+    "has_character": [
+      "a1d44e1a-faeb-4f72-9b4d-56ecb6691c9b"
+    ]
+  },
+  "a1d44e1a-faeb-4f72-9b4d-56ecb6691c9b": {
+    "belongs_to": [
+      "b10d2d2d-7d36-42d5-b71e-970146aece32"
+    ]
+  },
+  "b9f7144f-7f4f-4acd-9577-15b7ffb2a2e6": {},
+  "0d41a85b-714b-4c37-8b37-d91e5795374c": {}
+}

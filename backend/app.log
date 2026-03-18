@@ -1,0 +1,54 @@
+2025-02-06 14:14:28.217 | INFO     | main:root:170 - Root endpoint accessed
+2025-02-06 14:15:17.889 | INFO     | main:generate_character:256 - Generating character: Pilot Ithorian
+2025-02-06 14:15:23.314 | INFO     | main:generate_character:287 - Character generated successfully with ID: c197a4fd-bf15-446c-b4ca-86932e1aa612
+2025-02-06 14:16:39.468 | INFO     | main:generate_scene:359 - Generating combat scene in deserted highway
+2025-02-06 14:16:44.351 | INFO     | main:generate_scene:372 - Scene generated successfully
+2025-02-06 14:17:17.950 | INFO     | main:generate_world:224 - Generating world: Blignax
+2025-02-06 14:17:21.519 | INFO     | main:generate_world:247 - World generated successfully with ID: b2c6cdfe-94a2-4240-852e-d551d8496fdd
+2025-02-06 14:36:15.895 | INFO     | backend.routers.generation:generate_world:22 - Generating world: Frimplekin
+2025-02-06 14:36:20.187 | INFO     | backend.routers.generation:generate_world:42 - World generated successfully with ID: b6b42beb-4512-46a1-a842-0d71b9987c03
+2025-02-06 14:36:34.903 | ERROR    | backend.services.openai_service:generate_lore:48 - Lore generation failed: 'heroic_grand'
+2025-02-06 14:36:34.903 | ERROR    | backend.routers.generation:generate_lore:115 - Lore generation failed: 'heroic_grand'
+2025-02-06 14:36:44.442 | ERROR    | backend.services.openai_service:generate_lore:48 - Lore generation failed: 'heroic_grand'
+2025-02-06 14:36:44.442 | ERROR    | backend.routers.generation:generate_lore:115 - Lore generation failed: 'heroic_grand'
+2025-02-06 14:36:53.555 | ERROR    | backend.services.openai_service:generate_lore:48 - Lore generation failed: 'mysterious_cryptic'
+2025-02-06 14:36:53.555 | ERROR    | backend.routers.generation:generate_lore:115 - Lore generation failed: 'mysterious_cryptic'
+2025-02-06 14:43:06.066 | INFO     | backend.routers.generation:generate_scene:169 - Generating SceneType.COMBAT scene with difficulty DifficultyLevel.HARD
+2025-02-06 14:44:10.234 | INFO     | backend.routers.generation:generate_character:52 - Generating character: Elder Goblin
+2025-02-06 14:44:47.534 | INFO     | backend.routers.generation:generate_world:23 - Generating world: Thundermoon
+2025-02-06 14:44:54.173 | INFO     | backend.routers.generation:generate_world:43 - World generated successfully with ID: 6550c030-f0f9-4751-af60-29a39dba8115
+2025-02-06 14:45:19.235 | INFO     | backend.routers.generation:generate_world:23 - Generating world: Thundermoon
+2025-02-06 14:45:26.181 | INFO     | backend.routers.generation:generate_world:43 - World generated successfully with ID: b1246c0f-ecc3-42f8-8e33-c98f3ca48ef2
+2025-02-06 14:55:52.571 | INFO     | backend.routers.content:list_all_content:60 - Listing all content
+2025-02-06 14:55:52.574 | INFO     | backend.routers.content:list_all_content:75 - Found 6 items
+2025-02-06 14:56:17.240 | INFO     | backend.routers.content:list_all_content:60 - Listing all content
+2025-02-06 14:56:17.240 | INFO     | backend.routers.content:list_all_content:75 - Found 6 items
+2025-02-06 14:56:24.134 | INFO     | backend.routers.content:list_all_content:60 - Listing all content
+2025-02-06 14:56:24.134 | INFO     | backend.routers.content:list_all_content:75 - Found 6 items
+2025-02-06 14:56:38.490 | INFO     | backend.routers.content:list_all_content:60 - Listing all content
+2025-02-06 14:56:38.492 | INFO     | backend.routers.content:list_all_content:75 - Found 6 items
+2025-02-06 15:03:56.392 | INFO     | backend.routers.content:list_all_content:60 - Listing all content
+2025-02-06 15:03:56.393 | INFO     | backend.routers.content:list_all_content:75 - Found 6 items
+2025-02-06 15:04:01.890 | INFO     | backend.routers.content:delete_content:84 - Deleting content b2c6cdfe-94a2-4240-852e-d551d8496fdd
+2025-02-06 15:04:01.896 | INFO     | backend.routers.content:list_all_content:60 - Listing all content
+2025-02-06 15:04:01.897 | INFO     | backend.routers.content:list_all_content:75 - Found 5 items
+2025-02-06 15:04:06.691 | INFO     | backend.routers.content:list_all_content:60 - Listing all content
+2025-02-06 15:04:06.692 | INFO     | backend.routers.content:list_all_content:75 - Found 5 items
+2025-02-06 15:04:10.583 | INFO     | backend.routers.content:list_all_content:60 - Listing all content
+2025-02-06 15:04:10.584 | INFO     | backend.routers.content:list_all_content:75 - Found 5 items
+2025-02-06 15:04:15.902 | INFO     | backend.routers.content:delete_content:84 - Deleting content c197a4fd-bf15-446c-b4ca-86932e1aa612
+2025-02-06 15:04:15.909 | INFO     | backend.routers.content:list_all_content:60 - Listing all content
+2025-02-06 15:04:15.910 | INFO     | backend.routers.content:list_all_content:75 - Found 4 items
+2025-02-06 15:04:41.813 | INFO     | backend.routers.generation:generate_world:23 - Generating world: Gorgaxus
+2025-02-06 15:04:49.331 | INFO     | backend.routers.generation:generate_world:43 - World generated successfully with ID: 69d2bd0e-64e7-4334-aff9-20473bf7290c
+2025-02-06 15:05:23.103 | INFO     | backend.routers.generation:generate_character:52 - Generating character: Brute Ogryn
+2025-02-06 15:06:22.959 | INFO     | backend.routers.generation:generate_scene:169 - Generating SceneType.SOCIAL scene with difficulty DifficultyLevel.MEDIUM
+2025-05-04 20:39:09.791 | INFO     | backend.routers.generation:generate_scene:230 - Generating SceneType.COMBAT scene with difficulty DifficultyLevel.EASY
+2025-05-04 20:40:11.062 | INFO     | backend.routers.generation:generate_character:52 - Generating character: Deathwing Knight Space Marine
+2025-05-04 20:49:17.407 | INFO     | backend.routers.content:list_all_content:60 - Listing all content
+2025-05-04 20:49:17.408 | INFO     | backend.routers.content:list_all_content:75 - Found 2 items
+2025-05-04 20:55:34.228 | INFO     | backend.routers.content:list_all_content:60 - Listing all content
+2025-05-04 20:55:34.231 | INFO     | backend.routers.content:list_all_content:75 - Found 3 items
+2025-05-04 20:56:06.601 | INFO     | backend.routers.generation:generate_world:23 - Generating world: Acheron
+2025-05-04 20:56:12.433 | INFO     | backend.routers.generation:generate_world:43 - World generated successfully with ID: 66ea8b56-34c1-4828-8a54-3c7da7ce17e4
+2025-05-04 20:57:12.243 | INFO     | backend.routers.generation:generate_scene:230 - Generating SceneType.COMBAT scene with difficulty DifficultyLevel.EPIC

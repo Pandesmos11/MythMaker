@@ -1,0 +1,500 @@
+import sys
+import pathlib
+import structlog
+from loguru import logger
+
+# Add the project root to the Python path
+sys.path.insert(0, str(pathlib.Path(__file__).parent.parent))
+
+from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import JSONResponse
+
+from backend.config.settings import (
+    APP_TITLE,
+    APP_DESCRIPTION,
+    APP_VERSION,
+    LOG_LEVEL,
+    LOG_FORMAT,
+    LOG_FILE,
+    LOG_ROTATION,
+    STATIC_DIR
+)
+
+# Configure logging
+logger.remove()
+logger.add(sys.stderr, format=LOG_FORMAT, level=LOG_LEVEL)
+logger.add(LOG_FILE, rotation=LOG_ROTATION, level="DEBUG")
+
+# Configure structlog
+structlog.configure(
+    processors=[
+        structlog.stdlib.filter_by_level,
+        structlog.stdlib.add_logger_name,
+        structlog.stdlib.add_log_level,
+        structlog.stdlib.PositionalArgumentsFormatter(),
+        structlog.processors.TimeStamper(fmt="iso"),
+        structlog.processors.StackInfoRenderer(),
+        structlog.processors.format_exc_info,
+        structlog.processors.JSONRenderer()
+    ],
+    context_class=dict,
+    logger_factory=structlog.stdlib.LoggerFactory(),
+    wrapper_class=structlog.stdlib.BoundLogger,
+    cache_logger_on_first_use=True,
+)
+
+# Create FastAPI application
+app = FastAPI(
+    title=APP_TITLE,
+    description=APP_DESCRIPTION,
+    version=APP_VERSION
+)
+
+# Global exception handler
+@app.exception_handler(Exception)
+async def global_exception_handler(request: Request, exc: Exception):
+    logger.error(f"Unhandled exception: {exc}", exc_info=True)
+    return JSONResponse(
+        status_code=500,
+        content={
+            "error": "Internal Server Error",
+            "message": str(exc)
+        }
+    )
+
+# Middleware and CORS configuration
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Static files configuration
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+
+# Enum for Lore Types
+from enum import Enum, auto
+
+class LoreType(str, Enum):
+    LEGEND = "Legend"
+    MYTH = "Myth"
+    HISTORICAL_EVENT = "Historical Event"
+    CULTURAL_TRADITION = "Cultural Tradition"
+    RELIGIOUS_STORY = "Religious Story"
+    ORIGIN_STORY = "Origin Story"
+    FOLK_TALE = "Folk Tale"
+
+class LoreTone(str, Enum):
+    EPIC = "Epic"
+    MYSTERIOUS = "Mysterious"
+    TRAGIC = "Tragic"
+    HEROIC = "Heroic"
+    WHIMSICAL = "Whimsical"
+    DARK = "Dark"
+    INSPIRATIONAL = "Inspirational"
+
+# Pydantic models
+class WorldGenerationRequest(BaseModel):
+    setting_name: str = Field(..., min_length=1)
+    genre: str = Field(..., min_length=1)
+    description: str = Field(default="")
+    tags: List[str] = Field(default_factory=list)
+
+class CharacterGenerationRequest(BaseModel):
+    name: str = Field(default="")
+    role: str = Field(..., min_length=1)
+    race: str = Field(..., min_length=1)
+    class_: str = Field(default="Unknown")
+    world_id: Optional[str] = None
+    tags: List[str] = Field(default_factory=list)
+
+# Lore Generation Request with predefined options
+class MapFeature(BaseModel):
+    type: str
+    position: Tuple[float, float] = None
+    name: str = ""
+    size: str = "town"  # For settlements
+    radius: int = 40    # For forests
+    points: List[Tuple[float, float]] = []  # For rivers
+    start: Tuple[float, float] = None     # For mountain ranges
+    end: Tuple[float, float] = None       # For mountain ranges
+    peaks: int = 5                          # For mountain ranges
+
+class SceneGenerationRequest(BaseModel):
+    scene_type: SceneType
+    difficulty: DifficultyLevel
+    setting: str = Field(..., min_length=1)
+    participants: List[str] = Field(..., min_items=1)
+    objectives: List[str] = Field(default=[])
+    genre: str = Field(default="fantasy")
+
+class MapGenerationRequest(BaseModel):
+    width: int = 800
+    height: int = 600
+    features: List[MapFeature]
+
+class LoreGenerationRequest(BaseModel):
+    type: str = Field(..., 
+        description="Specific type of lore to generate",
+        examples=list(LoreGenerationDropdowns.get_lore_type_descriptions().keys())
+    )
+    name: str = Field(..., min_length=1, description="Name of the lore subject")
+    tone: str = Field(..., 
+        description="Narrative tone for the lore",
+        examples=list(LoreGenerationDropdowns.get_tone_type_descriptions().keys())
+    )
+
+# Root endpoint
+@app.get("/")
+async def root(request: Request):
+    logger.info("Root endpoint accessed")
+    return templates.TemplateResponse("index.html", {"request": request})
+
+# Health check endpoint
+@app.get("/health")
+async def health_check():
+    try:
+        # Add any additional health checks here
+        return {"status": "healthy", "version": "0.3.1"}
+    except Exception as e:
+        logger.error(f"Health check failed: {e}")
+        raise HTTPException(status_code=500, detail="Health check failed")
+
+# Endpoint to return dropdown options
+@app.get("/api/dropdown-options", response_model=Dict[str, Any])
+async def get_dropdown_options():
+    """
+    Returns comprehensive dropdown options for lore generation.
+    
+    Provides:
+    - Detailed lore type options with descriptions
+    - Detailed tone type options with descriptions
+    - Additional metadata to help users make informed selections
+    """
+    lore_types = LoreGenerationDropdowns.get_lore_type_descriptions()
+    tone_types = LoreGenerationDropdowns.get_tone_type_descriptions()
+    
+    return {
+        "lore_types": [
+            {
+                "value": key, 
+                "label": details["label"],
+                "description": details["description"],
+                "complexity": details.get("complexity", "Medium"),
+                "typical_length": details.get("typical_length", "Medium")
+            } 
+            for key, details in lore_types.items()
+        ],
+        "tone_types": [
+            {
+                "value": key, 
+                "label": details["label"],
+                "description": details["description"],
+                "emotional_intensity": details.get("emotional_intensity", "Medium"),
+                "recommended_genres": details.get("recommended_genres", [])
+            } 
+            for key, details in tone_types.items()
+        ]
+    }
+
+# Generation endpoints
+@app.post("/api/generate-world")
+async def generate_world(request: WorldGenerationRequest):
+    try:
+        logger.info(f"Generating world: {request.setting_name}")
+        
+        # Use the new prompt generation utility
+        world_prompt = generate_world_prompt(
+            setting_name=request.setting_name, 
+            genre=request.genre, 
+            description=request.description
+        )
+        
+        response = client.chat.completions.create(**world_prompt)
+        world_content = response.choices[0].message.content
+        
+        # Save to content manager
+        world_id = content_manager.add_content(
+            content_type='world',
+            name=request.setting_name,
+            content={
+                'description': world_content,
+                'genre': request.genre
+            },
+            tags=set(request.tags)
+        )
+        
+        logger.info(f"World generated successfully with ID: {world_id}")
+        return {"world": world_content, "world_id": world_id}
+    except Exception as e:
+        logger.error(f"World generation failed: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.post("/api/generate-character")
+async def generate_character(request: CharacterGenerationRequest):
+    try:
+        logger.info(f"Generating character: {request.role} {request.race}")
+        
+        # Use the new prompt generation utility
+        character_prompt = generate_character_prompt(
+            race=request.race, 
+            role=request.role, 
+            character_class=request.class_,
+            name=request.name
+        )
+        
+        response = client.chat.completions.create(**character_prompt)
+        character_content = response.choices[0].message.content
+        
+        # Save to content manager
+        character_id = content_manager.add_content(
+            content_type='character',
+            name=request.name or f"{request.race} {request.role}",
+            content={
+                'description': character_content,
+                'race': request.race,
+                'role': request.role,
+                'class': request.class_
+            },
+            tags=set(request.tags)
+        )
+        
+        # Link to world if provided
+        if request.world_id:
+            content_manager.add_relationship(character_id, request.world_id, 'belongs_to')
+            content_manager.add_relationship(request.world_id, character_id, 'has_character')
+        
+        logger.info(f"Character generated successfully with ID: {character_id}")
+        return {
+            "character": character_content,
+            "character_id": character_id
+        }
+    except Exception as e:
+        logger.error(f"Character generation failed: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.post("/api/generate-lore")
+async def generate_lore(request: LoreGenerationRequest):
+    try:
+        # Get full descriptions from dropdown options
+        lore_type_descriptions = LoreGenerationDropdowns.get_lore_type_descriptions()
+        tone_type_descriptions = LoreGenerationDropdowns.get_tone_type_descriptions()
+        
+        # Validate input
+        if request.type not in lore_type_descriptions:
+            raise HTTPException(
+                status_code=400, 
+                detail=f"Invalid lore type. Must be one of: {list(lore_type_descriptions.keys())}"
+            )
+        
+        if request.tone not in tone_type_descriptions:
+            raise HTTPException(
+                status_code=400, 
+                detail=f"Invalid tone type. Must be one of: {list(tone_type_descriptions.keys())}"
+            )
+        
+        # Map dropdown keys to full descriptions
+        lore_type_map = {
+            "ancient_legend": "Ancient Legend",
+            "creation_myth": "Creation Myth",
+            "historical_chronicle": "Historical Chronicle",
+            "local_folklore": "Local Folklore",
+            "religious_parable": "Religious Parable",
+            "royal_lineage": "Royal Lineage",
+            "tribal_origin_story": "Tribal Origin Story"
+        }
+        
+        tone_type_map = {
+            "heroic_grand": "Heroic and Grand",
+            "mysterious_cryptic": "Mysterious and Cryptic",
+            "tragic_melancholic": "Tragic and Melancholic",
+            "whimsical_lighthearted": "Whimsical and Lighthearted",
+            "dark_ominous": "Dark and Ominous",
+            "inspirational_uplifting": "Inspirational and Uplifting",
+            "scholarly_factual": "Scholarly and Factual"
+        }
+        
+        # Convert dropdown keys to full descriptions
+        lore_type_desc = lore_type_map.get(request.type, request.type)
+        tone_type_desc = tone_type_map.get(request.tone, request.tone)
+        
+        # Generate prompt
+        lore_prompt = generate_lore_prompt(
+            name=request.name, 
+            lore_type=lore_type_desc, 
+            tone=tone_type_desc
+        )
+        
+        # Generate lore
+        response = client.chat.completions.create(**lore_prompt)
+        
+        return {"lore": response.choices[0].message.content}
+    except Exception as e:
+        logger.error(f"Lore generation failed: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.post("/api/generate-scene")
+async def generate_scene(request: SceneGenerationRequest):
+    try:
+        logger.info(f"Generating {request.scene_type} scene in {request.setting}")
+        
+        scene_prompt = generate_scene_prompt(
+            scene_type=request.scene_type,
+            difficulty=request.difficulty,
+            setting=request.setting,
+            participants=request.participants,
+            objectives=request.objectives,
+            genre=request.genre
+        )
+        
+        response = client.chat.completions.create(**scene_prompt)
+        
+        logger.info("Scene generated successfully")
+        return {"scene": response.choices[0].message.content}
+    except Exception as e:
+        logger.error(f"Scene generation failed: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+class RelationshipRequest(BaseModel):
+    from_id: str
+    to_id: str
+    relationship_type: str
+
+class ContentQueryRequest(BaseModel):
+    content_type: Optional[str] = None
+    tags: List[str] = Field(default_factory=list)
+
+@app.post("/api/relationships/add")
+async def add_relationship(request: RelationshipRequest):
+    try:
+        content_manager.add_relationship(
+            request.from_id,
+            request.to_id,
+            request.relationship_type
+        )
+        return {"status": "success"}
+    except Exception as e:
+        logger.error(f"Failed to add relationship: {e}")
+        raise HTTPException(status_code=400, detail=str(e))
+
+@app.get("/api/content/{content_id}/related")
+async def get_related_content(content_id: str, relationship_type: Optional[str] = None):
+    try:
+        logger.info(f"Getting related content for {content_id} with type {relationship_type}")
+        related_items = content_manager.get_related_content(content_id, relationship_type)
+        logger.info(f"Found {len(related_items)} related items")
+        
+        result = {
+            "related_items": [
+                {
+                    "id": item.id,
+                    "type": item.type,
+                    "name": item.name,
+                    "content": item.content,
+                    "tags": list(item.tags)
+                } for item in related_items
+            ]
+        }
+        logger.info(f"Returning related items: {result}")
+        return result
+    except Exception as e:
+        logger.error(f"Failed to get related content: {e}")
+        raise HTTPException(status_code=400, detail=str(e))
+
+@app.get("/api/content/{content_id}/consistency")
+async def check_content_consistency(content_id: str):
+    try:
+        logger.info(f"Checking consistency for content {content_id}")
+        issues = content_manager.check_consistency(content_id)
+        logger.info(f"Found {len(issues)} consistency issues")
+        return {"consistency_issues": issues}
+    except Exception as e:
+        logger.error(f"Failed to check consistency: {e}")
+        raise HTTPException(status_code=400, detail=str(e))
+
+@app.post("/api/content/search")
+async def search_content(request: ContentQueryRequest):
+    try:
+        if request.tags:
+            items = content_manager.find_content_by_tag(set(request.tags))
+        else:
+            items = content_manager.find_content_by_type(request.content_type)
+            
+        return {
+            "results": [
+                {
+                    "id": item.id,
+                    "type": item.type,
+                    "name": item.name,
+                    "content": item.content,
+                    "tags": list(item.tags)
+                } for item in items
+            ]
+        }
+    except Exception as e:
+        logger.error(f"Failed to search content: {e}")
+        raise HTTPException(status_code=400, detail=str(e))
+
+@app.post("/api/generate/map")
+async def generate_map(request: MapGenerationRequest):
+    try:
+        # Initialize map generator
+        generator = FantasyMapGenerator(width=request.width, height=request.height)
+        
+        # Organize features by type
+        features = {
+            'mountains': [],
+            'forests': [],
+            'rivers': [],
+            'settlements': []
+        }
+        
+        for feature in request.features:
+            if feature.type == 'mountain':
+                features['mountains'].append({
+                    'start': feature.start,
+                    'end': feature.end,
+                    'peaks': feature.peaks
+                })
+            elif feature.type == 'forest':
+                features['forests'].append({
+                    'position': feature.position,
+                    'radius': feature.radius
+                })
+            elif feature.type == 'river':
+                features['rivers'].append({
+                    'points': feature.points
+                })
+            elif feature.type == 'settlement':
+                features['settlements'].append({
+                    'position': feature.position,
+                    'name': feature.name,
+                    'size': feature.size
+                })
+        
+        # Generate the map
+        svg_content = generator.generate_map(features)
+        
+        # Return SVG as HTML response
+        return HTMLResponse(content=svg_content, media_type="image/svg+xml")
+        
+    except Exception as e:
+        logger.error(f"Map generation failed: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail=str(e))
+
+# Health check endpoint
+@app.get("/health")
+async def health_check():
+    try:
+        return {"status": "healthy", "version": APP_VERSION}
+    except Exception as e:
+        logger.error(f"Health check failed: {e}")
+        raise HTTPException(status_code=500, detail="Health check failed")
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8000)

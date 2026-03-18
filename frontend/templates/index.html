@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Mythmaker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { 
+            background-color: #f4f6f9; 
+            font-family: 'Arial', sans-serif;
+        }
+        .feature-item {
+            background-color: #f8f9fa;
+        }
+        #result svg {
+            max-width: 100%;
+            height: auto;
+        }
+        .generator-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-top: 50px;
+        }
+        #result {
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 generator-container">
+                <h1 class="text-center mb-4">AI Mythmaker</h1>
+                
+                <div class="mb-3">
+                    <h3>Content Browser</h3>
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h5 class="card-title">Search Content</h5>
+                            <div class="mb-3">
+                                <label for="contentType" class="form-label">Content Type:</label>
+                                <select id="contentType" class="form-select">
+                                    <option value="">All Types</option>
+                                    <option value="world">Worlds</option>
+                                    <option value="character">Characters</option>
+                                    <option value="scene">Scenes</option>
+                                    <option value="lore">Lore</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="contentTags" class="form-label">Tags:</label>
+                                <input type="text" id="contentTags" class="form-control" 
+                                       placeholder="e.g., fantasy, medieval, magic (comma-separated)">
+                                <div class="form-text text-muted">
+                                    Tags help organize and find related content. Examples:
+                                    <br>- For worlds: fantasy, medieval, modern, sci-fi
+                                    <br>- For characters: warrior, mage, hero, villain
+                                    <br>- For scenes: combat, social, exploration
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" onclick="searchContent()">Search Content</button>
+                        </div>
+                    </div>
+                    <div id="searchStatus" class="alert alert-info d-none"></div>
+                    <div id="contentList" class="list-group mb-3"></div>
+                </div>
+
+                <div class="mb-3">
+                    <h3>Generate World</h3>
+                    <div class="input-group mb-3">
+                        <input type="text" id="worldName" class="form-control" placeholder="World Name" required>
+                        <input type="text" id="worldGenre" class="form-control" placeholder="Genre (e.g., High Fantasy)" required>
+                    </div>
+                    <textarea id="worldDescription" class="form-control mb-2" placeholder="Optional description"></textarea>
+                    <button id="generateWorld" class="btn btn-primary">Generate World</button>
+                </div>
+
+                <div class="mb-3">
+                    <h3>Generate Character</h3>
+                    <div class="input-group mb-3">
+                        <input type="text" id="characterName" class="form-control" placeholder="Name (Optional)">
+                        <input type="text" id="characterRace" class="form-control" placeholder="Race" required>
+                        <input type="text" id="characterRole" class="form-control" placeholder="Role" required>
+                        <input type="text" id="characterClass" class="form-control" placeholder="Class (Optional)">
+                    </div>
+                    <button id="generateCharacter" class="btn btn-success">Generate Character</button>
+                </div>
+
+                <div class="mb-3">
+                    <h3>Generate Scene/Encounter</h3>
+                    <div class="input-group mb-3">
+                        <select id="sceneType" class="form-control" required>
+                            <option value="">Select Scene Type</option>
+                            <option value="combat">Combat</option>
+                            <option value="social">Social</option>
+                            <option value="exploration">Exploration</option>
+                            <option value="puzzle">Puzzle</option>
+                        </select>
+                        <select id="sceneDifficulty" class="form-control" required>
+                            <option value="">Select Difficulty</option>
+                            <option value="easy">Easy</option>
+                            <option value="medium">Medium</option>
+                            <option value="hard">Hard</option>
+                            <option value="epic">Epic</option>
+                        </select>
+                    </div>
+                    <div class="input-group mb-3">
+                        <input type="text" id="sceneSetting" class="form-control" placeholder="Setting (e.g., Ancient Temple)" required>
+                        <input type="text" id="sceneGenre" class="form-control" placeholder="Genre (default: fantasy)">
+                    </div>
+                    <div id="participants" class="mb-3">
+                        <div class="input-group">
+                            <input type="text" class="form-control participant-input" placeholder="Participant (NPC/Monster)">
+                            <button class="btn btn-outline-secondary" onclick="addParticipant()">+</button>
+                        </div>
+                    </div>
+                    <div id="objectives" class="mb-3">
+                        <div class="input-group">
+                            <input type="text" class="form-control objective-input" placeholder="Objective (optional)">
+                            <button class="btn btn-outline-secondary" onclick="addObjective()">+</button>
+                        </div>
+                    </div>
+                    <button id="generateScene" class="btn btn-danger mb-3">Generate Scene</button>
+                </div>
+
+                <div class="mb-3">
+                    <h3>Generate Map</h3>
+                    <div class="input-group mb-3">
+                        <input type="number" id="mapWidth" class="form-control" value="800" min="400" max="2000" step="100">
+                        <input type="number" id="mapHeight" class="form-control" value="600" min="300" max="1500" step="100">
+                    </div>
+                    <div id="mapFeatures" class="mb-3">
+                        <!-- Features will be added here -->
+                    </div>
+                    <div class="btn-group mb-3">
+                        <button class="btn btn-secondary" onclick="addFeature('mountain')">Add Mountains</button>
+                        <button class="btn btn-secondary" onclick="addFeature('forest')">Add Forest</button>
+                        <button class="btn btn-secondary" onclick="addFeature('settlement')">Add Settlement</button>
+                        <button class="btn btn-secondary" onclick="addFeature('river')">Add River</button>
+                    </div>
+                    <div>
+                        <button id="generateMap" class="btn btn-warning">Generate Map</button>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <h3>Generate Lore</h3>
+                    <form id="lore-generation-form">
+                        <div class="input-group mb-3">
+                            <input type="text" id="loreName" class="form-control" placeholder="Name" required>
+                            <select id="loreType" class="form-control" required>
+                                <option value="">Select Lore Type</option>
+                                <!-- Lore type options will be populated dynamically -->
+                            </select>
+                            <select id="loreTone" class="form-control" required>
+                                <option value="">Select Tone</option>
+                                <!-- Tone options will be populated dynamically -->
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-info">Generate Lore</button>
+                    </form>
+                </div>
+
+                <div class="mt-4">
+                    <h3>Result</h3>
+                    <pre id="result" class="form-control"></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let featureCount = 0;
+        let currentWorldId = null;
+
+        async function searchContent() {
+            const contentType = document.getElementById('contentType').value;
+            const tags = document.getElementById('contentTags').value
+                .split(',').map(t => t.trim()).filter(t => t);
+            const statusDiv = document.getElementById('searchStatus');
+            
+            try {
+                statusDiv.textContent = 'Loading content...';
+                statusDiv.classList.remove('d-none', 'alert-danger');
+                statusDiv.classList.add('alert-info');
+                
+                console.log('Loading content with filters:', { contentType, tags });
+                
+                // First get all content
+                const response = await fetch('/api/content');
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    console.error('Failed to load content:', errorText);
+                    throw new Error(`Failed to load content: ${errorText}`);
+                }
+                
+                const data = await response.json();
+                console.log('All content:', data);
+                
+                // Filter content based on type and tags
+                let filteredItems = data.items;
+                if (contentType) {
+                    filteredItems = filteredItems.filter(item => item.type === contentType);
+                }
+                if (tags.length > 0) {
+                    filteredItems = filteredItems.filter(item => 
+                        tags.every(tag => item.tags.includes(tag)));
+                }
+                
+                if (filteredItems.length === 0) {
+                    statusDiv.textContent = 'No content found matching your filters. Try generating some worlds or characters first!';
+                    statusDiv.classList.remove('d-none');
+                } else {
+                    statusDiv.classList.add('d-none');
+                }
+                
+                displayContentList(filteredItems);
+            } catch (error) {
+                console.error('Search error:', error);
+                statusDiv.textContent = `Error: ${error.message}`;
+                statusDiv.classList.remove('d-none', 'alert-info');
+                statusDiv.classList.add('alert-danger');
+            }
+        }
+
+        async function deleteContent(contentId, contentName) {
+            if (!confirm(`Are you sure you want to delete '${contentName}'? This cannot be undone.`)) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/api/content/${contentId}`, {
+                    method: 'DELETE'
+                });
+                
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`Failed to delete content: ${errorText}`);
+                }
+                
+                // Refresh the content list
+                searchContent();
+                
+            } catch (error) {
+                console.error('Delete error:', error);
+                alert(`Error deleting content: ${error.message}`);
+            }
+        }
+
+        function displayContentList(items) {
+            const list = document.getElementById('contentList');
+            list.innerHTML = '';
+
+            items.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'list-group-item';
+                const description = item.content.description || 'No description available';
+                const tags = item.tags?.length ? 
+                    `<div class="mb-2">
+                        ${item.tags.map(tag => `<span class="badge bg-info me-1">${tag}</span>`).join('')}
+                    </div>` : '';
+                    
+                div.innerHTML = `
+                    <h5>
+                        ${item.name} 
+                        <span class="badge bg-secondary">${item.type}</span>
+                    </h5>
+                    ${tags}
+                    <p class="mb-3">${description.substring(0, 100)}...</p>
+                    <div class="btn-group">
+                        <button class="btn btn-sm btn-info" onclick='viewRelated("${item.id}")'>
+                            <i class="bi bi-diagram-2"></i> View Related
+                        </button>
+                        <button class="btn btn-sm btn-warning" onclick='checkConsistency("${item.id}")'>
+                            <i class="bi bi-check-circle"></i> Check Consistency
+                        </button>
+                        ${item.type === 'world' ? 
+                            `<button class="btn btn-sm btn-success" onclick='setCurrentWorld("${item.id}")'>
+                                <i class="bi bi-globe"></i> Set as Current World
+                            </button>` : ''}
+                        <button class="btn btn-sm btn-danger" onclick='deleteContent("${item.id}", "${item.name.replace(/"/g, '&quot;')}")'>
+                            <i class="bi bi-trash"></i> Delete
+                        </button>
+                    </div>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        async function viewRelated(contentId) {
+            const result = document.getElementById('result');
+            result.innerHTML = '<div class="alert alert-info">Loading related content...</div>';
+            
+            try {
+                console.log('Fetching related content for:', contentId);
+                const response = await fetch(`/api/content/${contentId}/related`);
+                
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    console.error('Failed to fetch related content:', errorText);
+                    throw new Error(`Failed to fetch related content: ${errorText}`);
+                }
+                
+                const data = await response.json();
+                console.log('Related content data:', data);
+                
+                if (data.related_items.length === 0) {
+                    result.innerHTML = '<div class="alert alert-info">No related content found.</div>';
+                    return;
+                }
+                
+                result.innerHTML = `
+                    <h4>Related Content</h4>
+                    <div class="list-group">
+                        ${data.related_items.map(item => `
+                            <div class="list-group-item">
+                                <h5 class="mb-1">${item.name} <span class="badge bg-secondary">${item.type}</span></h5>
+                                ${item.tags?.length ? 
+                                    `<div class="mb-2">
+                                        ${item.tags.map(tag => `<span class="badge bg-info me-1">${tag}</span>`).join('')}
+                                    </div>` : ''}
+                                <p class="mb-1">${item.content.description?.substring(0, 200)}...</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } catch (error) {
+                console.error('View related error:', error);
+                result.innerHTML = `<div class="alert alert-danger">Error: ${error.message}</div>`;
+            }
+        }
+
+        async function checkConsistency(contentId) {
+            const result = document.getElementById('result');
+            result.innerHTML = '<div class="alert alert-info">Checking consistency...</div>';
+            
+            try {
+                console.log('Checking consistency for:', contentId);
+                const response = await fetch(`/api/content/${contentId}/consistency`);
+                
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    console.error('Failed to check consistency:', errorText);
+                    throw new Error(`Failed to check consistency: ${errorText}`);
+                }
+                
+                const data = await response.json();
+                console.log('Consistency check data:', data);
+                
+                result.innerHTML = `
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="mb-0">Consistency Check Results</h4>
+                        </div>
+                        <div class="card-body">
+                            ${data.consistency_issues.length ? 
+                                data.consistency_issues.map(issue => `
+                                    <div class="alert alert-${issue.severity === 'error' ? 'danger' : 'warning'} mb-2">
+                                        <strong>${issue.type}:</strong> ${issue.message}
+                                    </div>
+                                `).join('') :
+                                '<div class="alert alert-success">No consistency issues found! The content is well-integrated.</div>'}
+                        </div>
+                    </div>
+                `;
+            } catch (error) {
+                console.error('Consistency check error:', error);
+                result.innerHTML = `<div class="alert alert-danger">Error: ${error.message}</div>`;
+            }
+        }
+
+        function setCurrentWorld(worldId) {
+            currentWorldId = worldId;
+            alert('Current world set! Characters will be associated with this world.');
+        }
+
+        function addParticipant() {
+            const container = document.getElementById('participants');
+            const newInput = document.createElement('div');
+            newInput.className = 'input-group mt-2';
+            newInput.innerHTML = `
+                <input type="text" class="form-control participant-input" placeholder="Participant (NPC/Monster)">
+                <button class="btn btn-outline-danger" onclick="this.parentElement.remove()">-</button>
+            `;
+            container.appendChild(newInput);
+        }
+
+        function addObjective() {
+            const container = document.getElementById('objectives');
+            const newInput = document.createElement('div');
+            newInput.className = 'input-group mt-2';
+            newInput.innerHTML = `
+                <input type="text" class="form-control objective-input" placeholder="Objective (optional)">
+                <button class="btn btn-outline-danger" onclick="this.parentElement.remove()">-</button>
+            `;
+            container.appendChild(newInput);
+        }
+
+        document.getElementById('generateScene').addEventListener('click', async () => {
+            const sceneType = document.getElementById('sceneType').value;
+            const difficulty = document.getElementById('sceneDifficulty').value;
+            const setting = document.getElementById('sceneSetting').value;
+            const genre = document.getElementById('sceneGenre').value || 'fantasy';
+
+            // Collect participants
+            const participants = Array.from(document.getElementsByClassName('participant-input'))
+                .map(input => input.value)
+                .filter(value => value.trim() !== '');
+
+            // Collect objectives
+            const objectives = Array.from(document.getElementsByClassName('objective-input'))
+                .map(input => input.value)
+                .filter(value => value.trim() !== '');
+
+            if (!sceneType || !difficulty || !setting || participants.length === 0) {
+                alert('Please fill in all required fields and add at least one participant.');
+                return;
+            }
+
+            const data = {
+                scene_type: sceneType,
+                difficulty: difficulty,
+                setting: setting,
+                participants: participants,
+                objectives: objectives,
+                genre: genre
+            };
+
+            const result = document.getElementById('result');
+            result.textContent = 'Generating scene...';
+
+            try {
+                const response = await fetch('/api/generate-scene', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (!response.ok) {
+                    throw new Error('Scene generation failed');
+                }
+
+                const responseData = await response.json();
+                result.textContent = responseData.scene;
+            } catch (error) {
+                result.textContent = 'Error: ' + error.message;
+            }
+        });
+
+
+        function addFeature(type) {
+            const featuresDiv = document.getElementById('mapFeatures');
+            const featureDiv = document.createElement('div');
+            featureDiv.className = 'feature-item mb-2 p-2 border rounded';
+            featureDiv.id = `feature-${featureCount}`;
+            
+            let html = `
+                <div class="d-flex justify-content-between align-items-center">
+                    <strong>${type.charAt(0).toUpperCase() + type.slice(1)}</strong>
+                    <button class="btn btn-danger btn-sm" onclick="removeFeature(${featureCount})">Remove</button>
+                </div>
+            `;
+
+            switch(type) {
+                case 'mountain':
+                    html += `
+                        <div class="input-group mt-2">
+                            <input type="text" class="form-control" placeholder="Start X,Y" data-field="start">
+                            <input type="text" class="form-control" placeholder="End X,Y" data-field="end">
+                            <input type="number" class="form-control" placeholder="Peaks" value="5" data-field="peaks">
+                        </div>
+                    `;
+                    break;
+                case 'forest':
+                    html += `
+                        <div class="input-group mt-2">
+                            <input type="text" class="form-control" placeholder="Position X,Y" data-field="position">
+                            <input type="number" class="form-control" placeholder="Radius" value="40" data-field="radius">
+                        </div>
+                    `;
+                    break;
+                case 'settlement':
+                    html += `
+                        <div class="input-group mt-2">
+                            <input type="text" class="form-control" placeholder="Position X,Y" data-field="position">
+                            <input type="text" class="form-control" placeholder="Name" data-field="name">
+                            <select class="form-control" data-field="size">
+                                <option value="town">Town</option>
+                                <option value="city">City</option>
+                            </select>
+                        </div>
+                    `;
+                    break;
+                case 'river':
+                    html += `
+                        <div class="input-group mt-2">
+                            <input type="text" class="form-control" placeholder="Points (x1,y1;x2,y2;...)" data-field="points">
+                        </div>
+                    `;
+                    break;
+            }
+
+            featureDiv.innerHTML = html;
+            featureDiv.dataset.type = type;
+            featuresDiv.appendChild(featureDiv);
+            featureCount++;
+        }
+
+        function removeFeature(id) {
+            document.getElementById(`feature-${id}`).remove();
+        }
+
+        function parseCoordinates(str) {
+            if (!str) return null;
+            const [x, y] = str.split(',').map(n => parseFloat(n.trim()));
+            return [x, y];
+        }
+
+        function parsePoints(str) {
+            if (!str) return [];
+            return str.split(';')
+                .map(point => parseCoordinates(point))
+                .filter(point => point !== null);
+        }
+
+        function collectMapFeatures() {
+            const features = [];
+            document.querySelectorAll('.feature-item').forEach(featureDiv => {
+                const feature = {
+                    type: featureDiv.dataset.type
+                };
+
+                featureDiv.querySelectorAll('[data-field]').forEach(input => {
+                    const field = input.dataset.field;
+                    let value = input.value;
+
+                    switch(field) {
+                        case 'position':
+                        case 'start':
+                        case 'end':
+                            value = parseCoordinates(value);
+                            break;
+                        case 'points':
+                            value = parsePoints(value);
+                            break;
+                        case 'peaks':
+                        case 'radius':
+                            value = parseInt(value);
+                            break;
+                    }
+
+                    if (value !== null) {
+                        feature[field] = value;
+                    }
+                });
+
+                features.push(feature);
+            });
+
+            return features;
+        }
+
+        document.getElementById('generateMap').addEventListener('click', async () => {
+            const data = {
+                width: parseInt(document.getElementById('mapWidth').value),
+                height: parseInt(document.getElementById('mapHeight').value),
+                features: collectMapFeatures()
+            };
+
+            const result = document.getElementById('result');
+            result.innerHTML = 'Generating map...';
+
+            try {
+                const response = await fetch('/api/generate/map', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (!response.ok) {
+                    throw new Error('Map generation failed');
+                }
+
+                // Get the SVG content
+                const svgContent = await response.text();
+                
+                // Display the SVG
+                result.innerHTML = svgContent;
+            } catch (error) {
+                result.textContent = 'Error: ' + error.message;
+            }
+        });
+
+        async function generateContent(endpoint, data) {
+            const result = document.getElementById('result');
+            result.textContent = 'Generating...';
+            
+            try {
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                const responseData = await response.json();
+                result.textContent = responseData[Object.keys(responseData)[0]];
+            } catch (error) {
+                result.textContent = 'Error: ' + error.message;
+            }
+        }
+
+        document.getElementById('generateWorld').addEventListener('click', () => {
+            const data = {
+                setting_name: document.getElementById('worldName').value,
+                genre: document.getElementById('worldGenre').value,
+                description: document.getElementById('worldDescription').value
+            };
+            generateContent('/api/generate-world', data);
+        });
+
+        document.getElementById('generateCharacter').addEventListener('click', async () => {
+            const data = {
+                name: document.getElementById('characterName').value,
+                race: document.getElementById('characterRace').value,
+                role: document.getElementById('characterRole').value,
+                class_: document.getElementById('characterClass').value || 'Unknown',
+                world_id: currentWorldId,
+                tags: document.getElementById('characterTags')?.value?.split(',').map(t => t.trim()).filter(t => t) || []
+            };
+            
+            const result = document.getElementById('result');
+            result.textContent = 'Generating character...';
+            
+            try {
+                const response = await fetch('/api/generate-character', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Character generation failed');
+                }
+                
+                const responseData = await response.json();
+                result.textContent = responseData.character;
+            } catch (error) {
+                result.textContent = 'Error: ' + error.message;
+            }
+        });
+
+        // Fetch dropdown options when the page loads
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const response = await fetch('/api/dropdown-options');
+                const data = await response.json();
+                
+                const loreTypeSelect = document.getElementById('loreType');
+                const toneSelect = document.getElementById('loreTone');
+                
+                // Clear existing options except the first one
+                while (loreTypeSelect.options.length > 1) {
+                    loreTypeSelect.remove(1);
+                }
+                while (toneSelect.options.length > 1) {
+                    toneSelect.remove(1);
+                }
+                
+                // Populate Lore Types
+                data.lore_types.forEach(type => {
+                    const option = document.createElement('option');
+                    option.value = type.value;
+                    option.textContent = type.label;
+                    loreTypeSelect.appendChild(option);
+                });
+                
+                // Populate Tone Types
+                data.tone_types.forEach(tone => {
+                    const option = document.createElement('option');
+                    option.value = tone.value;
+                    option.textContent = tone.label;
+                    toneSelect.appendChild(option);
+                });
+            } catch (error) {
+                alert('Failed to load dropdown options. Please refresh the page.');
+            }
+            
+            // Form submission handler
+            document.getElementById('lore-generation-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                // Collect form data matching Pydantic model
+                const formData = {
+                    name: document.getElementById('loreName').value,
+                    type: document.getElementById('loreType').value,
+                    tone: document.getElementById('loreTone').value
+                };
+                
+                try {
+                    const response = await fetch('/api/generate-lore', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(formData)
+                    });
+                    
+                    if (!response.ok) {
+                        const errorData = await response.text();
+                        throw new Error(errorData || 'Lore generation failed');
+                    }
+                    
+                    const result = await response.json();
+                    document.getElementById('result').textContent = result.lore;
+                } catch (error) {
+                    document.getElementById('result').textContent = 
+                        `Error: ${error.message}`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
