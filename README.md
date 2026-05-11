@@ -1,45 +1,61 @@
 # AI Mythmaker
 
-## Version 1.2
-AI-driven content generation platform for tabletop RPGs and narrative storytelling.
+**Shane Potts | Personal Project | 2025**
 
-**Key Features:**
-- Dropdown menus for Lore Type and Tone
-- Dynamic API endpoint for dropdown options
-- Enhanced lore generation with predefined types and tones
+AI-driven content generation platform for tabletop RPGs and narrative storytelling, powered by OpenAI's GPT models.
+
+---
 
 ## Overview
-AI Mythmaker is a fantasy world generation tool powered by OpenAI's GPT models, designed to help storytellers, game masters, and creative writers generate rich, detailed lore and world-building content.
+
+Mythmaker helps game masters, storytellers, and creative writers generate rich lore and world-building content on demand. Choose a lore type and tone from the dropdown menus, and the app generates detailed narrative content via a FastAPI backend connected to the OpenAI API.
 
 ## Features
-- Generate lore with customizable types and tones
-- Create detailed world descriptions
-- Generate unique characters
-- Intuitive web interface
+
+- Generate lore with customizable types (history, legend, myth, etc.) and tones (dark, epic, whimsical, etc.)
+- Create detailed world and location descriptions
+- Generate unique characters with backstories
+- Dynamic dropdown options served from the API
+- Clean web interface accessible at localhost
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Backend | FastAPI (Python) |
+| AI | OpenAI GPT (via API) |
+| Data validation | Pydantic |
+| Frontend | Jinja2 templates |
+| Server | Uvicorn |
 
 ## Prerequisites
+
 - Python 3.9+
-- OpenAI API Key
+- OpenAI API key
 
 ## Installation
-1. Clone the repository
-2. Create a virtual environment
-3. Install dependencies: `pip install -r requirements.txt`
-4. Set up your OpenAI API key in a `.env` file
-5. Run the application: `uvicorn backend.main:app --reload`
 
-## Usage
-Access the web interface at `http://localhost:8000` and start generating lore, worlds, and characters!
+```bash
+# Clone the repo
+git clone https://github.com/Pandesmos11/MythMaker.git
+cd MythMaker
 
-## Technologies
-- FastAPI
-- OpenAI GPT
-- Pydantic
-- Jinja2
-- Uvicorn
+# Create and activate a virtual environment
+python -m venv venv
+source venv/bin/activate  # Windows: venv\Scriptsctivate
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Add your OpenAI key to a .env file
+echo "OPENAI_API_KEY=your_key_here" > .env
+
+# Run the app
+uvicorn backend.main:app --reload
+```
+
+Then open `http://localhost:8000` in your browser.
 
 ## License
-[Shane Potts 2025]
 
-## Contributing
-Contributions are welcome! Please read the contributing guidelines before getting started.
+Copyright 2025 Shane Potts
