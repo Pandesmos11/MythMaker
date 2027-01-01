@@ -1,5 +1,5 @@
 from openai import OpenAI
-from backend.config.settings import OPENAI_API_KEY
+from backend.config.settings import OPENAI_API_KEY, MODEL_NAME, USING_LOCAL_SERVER
 from backend.utils.generation_prompts import generate_world_prompt, generate_character_prompt, generate_lore_prompt
 from backend.utils.scene_prompts import generate_scene_prompt
 from loguru import logger
@@ -8,6 +8,15 @@ class OpenAIService:
     def __init__(self):
         self.client = OpenAI(api_key=OPENAI_API_KEY)
 
+    def _create(self, prompt: dict):
+        params = {**prompt, "model": MODEL_NAME}
+        if not USING_LOCAL_SERVER:
+            # Current OpenAI models reject max_tokens/temperature here
+            params["max_completion_tokens"] = params.pop("max_tokens")
+            params.pop("temperature", None)
+            params["reasoning_effort"] = "none"
+        return self.client.chat.completions.create(**params)
+
     async def generate_world(self, setting_name: str, genre: str, description: str = "") -> str:
         try:
             world_prompt = generate_world_prompt(
@@ -15,7 +24,7 @@ class OpenAIService:
                 genre=genre,
                 description=description
             )
-            response = self.client.chat.completions.create(**world_prompt)
+            response = self._create(world_prompt)
             return response.choices[0].message.content
         except Exception as e:
             logger.error(f"World generation failed: {e}")
@@ -29,7 +38,7 @@ class OpenAIService:
                 character_class=character_class,
                 name=name
             )
-            response = self.client.chat.completions.create(**character_prompt)
+            response = self._create(character_prompt)
             return response.choices[0].message.content
         except Exception as e:
             logger.error(f"Character generation failed: {e}")
@@ -42,7 +51,7 @@ class OpenAIService:
                 lore_type=lore_type,
                 tone=tone
             )
-            response = self.client.chat.completions.create(**lore_prompt)
+            response = self._create(lore_prompt)
             return response.choices[0].message.content
         except Exception as e:
             logger.error(f"Lore generation failed: {e}")
@@ -58,7 +67,7 @@ class OpenAIService:
                 objectives=objectives or [],
                 genre=genre
             )
-            response = self.client.chat.completions.create(**scene_prompt)
+            response = self._create(scene_prompt)
             return response.choices[0].message.content
         except Exception as e:
             logger.error(f"Scene generation failed: {e}")

@@ -2,9 +2,12 @@ from typing import List, Optional, Set, Dict, Any
 from backend.utils.content_manager import ContentManager
 from loguru import logger
 
+_shared_manager = ContentManager()
+
 class ContentService:
     def __init__(self):
-        self.content_manager = ContentManager()
+        # Every router must share one store, or each save overwrites the other's data
+        self.content_manager = _shared_manager
 
     async def add_content(self, content_type: str, name: str, content: Dict[str, Any], tags: Set[str]) -> str:
         try:
