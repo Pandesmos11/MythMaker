@@ -64,7 +64,7 @@ class FantasyMapGenerator:
             height = random.randint(30, 50)
             mountain = self.dwg.path(d=f'M {x-20} {y} L {x} {y-height} L {x+20} {y} Z',
                                    fill='#795548', stroke='#5d4037', stroke_width=2)
-            self.main_group.add(mountain)
+            self.dwg.add(mountain)
             
             # Add snow caps
             snow_height = height * 0.3
@@ -297,28 +297,28 @@ class FantasyMapGenerator:
         
         # Create pattern definition
         pattern_id = f'pattern_{terrain_type}_{random.randint(1000, 9999)}'
-        pattern_def = self.dwg.pattern(id=pattern_id, size=(pattern['pattern_size'], pattern['pattern_size']), 
+        pattern_def = self.dwg.pattern(id=pattern_id, size=(pattern["pattern_size"], pattern["pattern_size"]), 
                                      patternUnits='userSpaceOnUse')
         
         if pattern['pattern_type'] == 'dots':
             pattern_def.add(self.dwg.circle(center=(3, 3), r=1, 
                                           fill=pattern['fill'], opacity=0.5))
         elif pattern['pattern_type'] == 'waves':
-            pattern_def.add(self.dwg.path(d=f'M 0 {pattern['pattern_size']/2} '
-                                         f'Q {pattern['pattern_size']/2} 0, '
-                                         f'{pattern['pattern_size']} {pattern['pattern_size']/2}',
+            pattern_def.add(self.dwg.path(d=f'M 0 {pattern["pattern_size"]/2} '
+                                         f'Q {pattern["pattern_size"]/2} 0, '
+                                         f'{pattern["pattern_size"]} {pattern["pattern_size"]/2}',
                                          fill='none', stroke=pattern['fill'], 
                                          stroke_width=1, opacity=0.3))
         elif pattern['pattern_type'] == 'triangles':
-            pattern_def.add(self.dwg.path(d=f'M 0 {pattern['pattern_size']} '
-                                         f'L {pattern['pattern_size']/2} 0 '
-                                         f'L {pattern['pattern_size']} {pattern['pattern_size']} Z',
+            pattern_def.add(self.dwg.path(d=f'M 0 {pattern["pattern_size"]} '
+                                         f'L {pattern["pattern_size"]/2} 0 '
+                                         f'L {pattern["pattern_size"]} {pattern["pattern_size"]} Z',
                                          fill='none', stroke=pattern['fill'], 
                                          stroke_width=1, opacity=0.2))
         elif pattern['pattern_type'] == 'trees':
-            pattern_def.add(self.dwg.path(d=f'M {pattern['pattern_size']/2} 0 '
-                                         f'L {pattern['pattern_size']} {pattern['pattern_size']} '
-                                         f'L 0 {pattern['pattern_size']} Z',
+            pattern_def.add(self.dwg.path(d=f'M {pattern["pattern_size"]/2} 0 '
+                                         f'L {pattern["pattern_size"]} {pattern["pattern_size"]} '
+                                         f'L 0 {pattern["pattern_size"]} Z',
                                          fill=pattern['fill'], opacity=0.2))
         
         self.dwg.defs.add(pattern_def)
