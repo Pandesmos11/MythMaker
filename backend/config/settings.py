@@ -10,6 +10,10 @@ BASE_DIR = pathlib.Path(__file__).parent.parent.parent
 
 # API Configuration
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+# Model to use. For a local Ollama model also set OPENAI_BASE_URL=http://localhost:11434/v1
+# and OPENAI_API_KEY=ollama
+MODEL_NAME = os.getenv("MODEL_NAME", "gpt-6-luna")
+USING_LOCAL_SERVER = bool(os.getenv("OPENAI_BASE_URL"))
 
 # Application Settings
 APP_TITLE = "AI Mythmaker"
